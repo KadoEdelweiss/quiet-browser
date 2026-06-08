@@ -24,6 +24,7 @@ public sealed class MainForm : Form
         Width = 1200;
         Height = 760;
         StartPosition = FormStartPosition.CenterScreen;
+        KeyPreview = true;
 
         BuildUi();
 
@@ -37,6 +38,7 @@ public sealed class MainForm : Form
             await OpenTabAsync(_settings.HomeUrl);
         };
         FormClosing += async (_, _) => await CleanupAsync();
+        KeyDown += async (_, args) => await HandleShortcutsAsync(args);
     }
 
     private void BuildUi()
@@ -47,6 +49,7 @@ public sealed class MainForm : Form
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
         var toolbar = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(8, 6, 8, 4), WrapContents = false };
+        toolbar.Controls.Add(ToolButton("Home", (_, _) => _activeTab?.Navigate(_settings.HomeUrl)));
         toolbar.Controls.Add(ToolButton("Back", (_, _) => _activeTab?.WebView?.CoreWebView2?.GoBack()));
         toolbar.Controls.Add(ToolButton("Forward", (_, _) => _activeTab?.WebView?.CoreWebView2?.GoForward()));
         toolbar.Controls.Add(ToolButton("Reload", (_, _) => _activeTab?.WebView?.Reload()));
@@ -231,7 +234,10 @@ public sealed class MainForm : Form
                 }
             });
 
-        _memoryLabel.Text = $"App {MemoryFormat.ToReadableSize(appMemory)} | WebView {MemoryFormat.ToReadableSize(webViewMemory)}";
+        var activeTabs = _tabs.Count(tab => !tab.IsSuspended);
+        var sleepingTabs = _tabs.Count - activeTabs;
+        _memoryLabel.Text =
+            $"Tabs {activeTabs} active / {sleepingTabs} sleep | App {MemoryFormat.ToReadableSize(appMemory)} | WebView {MemoryFormat.ToReadableSize(webViewMemory)}";
     }
 
     private void ShowSettings()
@@ -252,6 +258,44 @@ public sealed class MainForm : Form
         if (_settings.ClearCacheOnExit && _activeTab?.WebView?.CoreWebView2?.Profile is not null)
         {
             await _activeTab.WebView.CoreWebView2.Profile.ClearBrowsingDataAsync();
+        }
+    }
+
+    private async Task HandleShortcutsAsync(KeyEventArgs args)
+    {
+        if (args.Control && args.KeyCode == Keys.L)
+        {
+            _address.Focus();
+            _address.SelectAll();
+            args.SuppressKeyPress = true;
+            return;
+        }
+
+        if (args.Control && args.KeyCode == Keys.T)
+        {
+            await OpenTabAsync(_settings.HomeUrl);
+            args.SuppressKeyPress = true;
+            return;
+        }
+
+        if (args.Control && args.KeyCode == Keys.W && _activeTab is not null)
+        {
+            CloseTab(_activeTab);
+            args.SuppressKeyPress = true;
+            return;
+        }
+
+        if (args.Control && args.Shift && args.KeyCode == Keys.T)
+        {
+            TrimBackgroundTabs();
+            args.SuppressKeyPress = true;
+            return;
+        }
+
+        if (args.Control && args.KeyCode == Keys.R)
+        {
+            _activeTab?.WebView?.Reload();
+            args.SuppressKeyPress = true;
         }
     }
 }

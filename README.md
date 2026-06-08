@@ -16,6 +16,15 @@ It uses Microsoft WebView2 for modern web compatibility, then adds a small shell
 - Local settings file
 - App and WebView2 memory readout
 - Clear browsing data on exit option
+- Keyboard shortcuts for common actions
+
+## Shortcuts
+
+- `Ctrl+L` - focus address bar
+- `Ctrl+T` - new tab
+- `Ctrl+W` - close current tab
+- `Ctrl+R` - reload current tab
+- `Ctrl+Shift+T` - trim background tabs
 
 ## Run
 
