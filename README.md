@@ -1,0 +1,50 @@
+# Quiet Browser
+
+Quiet Browser is a minimal Windows browser focused on resource control.
+
+It uses Microsoft WebView2 for modern web compatibility, then adds a small shell around it: strict tab limits, inactive tab suspension, request blocking, memory visibility, and a settings panel. The goal is not to clone Chrome. The goal is to keep browsing deliberate and cheaper when many tabs would normally sit in the background.
+
+## Features
+
+- WebView2-based browsing
+- Configurable maximum tab count
+- Automatic suspension of inactive tabs
+- Manual Trim command for unloading background tabs
+- Default media blocking
+- Optional image blocking
+- Optional JavaScript disabling
+- Local settings file
+- App and WebView2 memory readout
+- Clear browsing data on exit option
+
+## Run
+
+```powershell
+dotnet restore QuietBrowser.slnx
+dotnet run --project QuietBrowser.App
+```
+
+## Test
+
+```powershell
+dotnet test QuietBrowser.slnx
+```
+
+## Design
+
+Quiet Browser is intentionally conservative:
+
+- WebView2 is used instead of a custom engine because a secure standards-compatible browser engine is a very large project.
+- Background tabs can be suspended by destroying their WebView2 control and recreating it when selected.
+- Heavy content can be blocked at the request layer.
+- Settings are small, explicit, and local.
+
+See [docs/RESOURCE_STRATEGY.md](docs/RESOURCE_STRATEGY.md).
+
+## Roadmap
+
+- Per-site resource rules
+- Session restore for suspended tabs
+- Compact keyboard-driven command palette
+- Better process attribution for WebView2 memory
+- Export/import settings

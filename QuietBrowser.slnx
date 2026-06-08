@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="QuietBrowser.App/QuietBrowser.App.csproj" />
+  <Project Path="QuietBrowser.Core/QuietBrowser.Core.csproj" />
+  <Project Path="QuietBrowser.Tests/QuietBrowser.Tests.csproj" />
+</Solution>
