@@ -1,12 +1,14 @@
 # Quiet Browser
 
-Quiet Browser is a minimal Windows browser focused on resource control.
+Quiet Browser is a minimal Windows browser focused on resource control and a clean Chrome-like workflow.
 
 It uses Microsoft WebView2 for modern web compatibility, then adds a small shell around it: strict tab limits, inactive tab suspension, request blocking, memory visibility, and a settings panel. The goal is not to clone Chrome. The goal is to keep browsing deliberate and cheaper when many tabs would normally sit in the background.
 
 ## Features
 
 - WebView2-based browsing
+- Russian UI
+- Chrome-like tab bar and omnibox layout
 - Configurable maximum tab count
 - Automatic suspension of inactive tabs
 - Manual Trim command for unloading background tabs
@@ -17,6 +19,16 @@ It uses Microsoft WebView2 for modern web compatibility, then adds a small shell
 - App and WebView2 memory readout
 - Clear browsing data on exit option
 - Keyboard shortcuts for common actions
+
+## UI
+
+The interface is intentionally compact:
+
+- tabs are placed on the top row
+- the address/search bar works like an omnibox
+- background tabs can be sent to sleep
+- the status bar shows active/sleeping tabs and memory usage
+- settings are grouped around performance and content controls
 
 ## Shortcuts
 
